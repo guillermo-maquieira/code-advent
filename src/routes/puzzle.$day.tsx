@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, Download, Lock, Star } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
@@ -94,7 +95,8 @@ function PuzzlePage() {
       return;
     }
     const elapsedSeconds = Math.max(30, Math.round((Date.now() - openedAt) / 1000));
-    const res = submitAnswer(puzzle!.day, part, raw, elapsedSeconds);
+    if (!puzzle) return;
+    const res = submitAnswer(puzzle.day, part, raw, elapsedSeconds);
     if (res.ok) {
       toast.success(res.message);
     } else {
@@ -113,7 +115,8 @@ function PuzzlePage() {
         </Link>
 
         <div className="inline-flex rounded-lg border border-border bg-card p-1" role="group" aria-label="Idioma de la consigna">
-          <button
+          <Button
+            variant="ghost"
             type="button"
             onClick={() => setLang("es")}
             className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
@@ -121,8 +124,9 @@ function PuzzlePage() {
             }`}
           >
             Español
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
             type="button"
             onClick={() => setLang("en")}
             className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
@@ -130,7 +134,7 @@ function PuzzlePage() {
             }`}
           >
             English
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -142,14 +146,14 @@ function PuzzlePage() {
           {puzzle.title[lang]}
         </h1>
         <div className="mt-4 flex flex-wrap items-center gap-4">
-          <button
+          <Button
             type="button"
             onClick={() => downloadTextFile(puzzle.inputData, puzzle.inputFilename)}
             className="inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             <Download className="size-4 text-star" aria-hidden="true" />
             Descargar {puzzle.inputFilename}
-          </button>
+          </Button>
           <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
             <Star className={`size-4 ${solved1 ? "fill-star text-star" : "text-star-muted"}`} />
             <Star className={`size-4 ${solved2 ? "fill-star text-star" : "text-star-muted"}`} />
@@ -193,12 +197,12 @@ function PuzzlePage() {
                 aria-label="Respuesta de Parte 1"
                 className="flex-1 rounded-lg border border-input bg-background px-3.5 py-2 font-mono text-sm text-foreground focus:outline-2 focus:outline-ring"
               />
-              <button
+              <Button
                 type="submit"
                 className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 Enviar Parte 1
-              </button>
+              </Button>
             </form>
           )}
           {part1Error && <p className="mt-2 text-sm text-destructive">{part1Error}</p>}
@@ -229,12 +233,12 @@ function PuzzlePage() {
                 aria-label="Respuesta de Parte 2"
                 className="flex-1 rounded-lg border border-input bg-background px-3.5 py-2 font-mono text-sm text-foreground focus:outline-2 focus:outline-ring"
               />
-              <button
+              <Button
                 type="submit"
                 className="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 Enviar Parte 2
-              </button>
+              </Button>
             </form>
           )}
           {part2Error && <p className="mt-2 text-sm text-destructive">{part2Error}</p>}

@@ -32,9 +32,9 @@ function Index() {
 
   return (
     <div>
-      <section className="border-b border-border/60 bg-surface">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
+      <section className="relative overflow-hidden border-b border-border/60 bg-surface">
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="relative z-10 md:max-w-[60%]">
             <p className="font-mono text-xs font-medium tracking-widest text-star uppercase">
               Universidad de Belgrano · 1 al 12 de diciembre
             </p>
@@ -77,7 +77,9 @@ function Index() {
             </div>
           </div>
 
-          <RetroChristmasSnake />
+          <div className="pointer-events-none absolute right-0 top-1/2 w-full max-w-[400px] -translate-y-1/2 opacity-15 md:w-[38%] md:opacity-100">
+            <RetroChristmasSnake />
+          </div>
         </div>
       </section>
 

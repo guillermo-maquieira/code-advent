@@ -32,3 +32,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep frontend palette and calendar state colors in semantic CSS tokens so all pages share one theme without changing scoring logic.
+
+- Keep the decorative snake animation in its own browser-safe React module; start its timer after hydration and respect reduced motion to avoid SSR mismatches.

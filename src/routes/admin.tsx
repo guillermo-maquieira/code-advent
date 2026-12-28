@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldAlert, Star, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
@@ -41,18 +42,18 @@ function AdminPage() {
   const [tab, setTab] = useState<AdminTab>("puzzles");
   const [selectedDay, setSelectedDay] = useState(1);
 
-  const selectedPuzzle = puzzles.find((p) => p.day === selectedDay) ?? puzzles[0]!;
+  const selectedPuzzle = puzzles.find((p) => p.day === selectedDay) ?? puzzles[0];
 
-  const [titleEn, setTitleEn] = useState(selectedPuzzle.title.en);
-  const [titleEs, setTitleEs] = useState(selectedPuzzle.title.es);
-  const [story1En, setStory1En] = useState(selectedPuzzle.storyPart1.en);
-  const [story1Es, setStory1Es] = useState(selectedPuzzle.storyPart1.es);
-  const [story2En, setStory2En] = useState(selectedPuzzle.storyPart2.en);
-  const [story2Es, setStory2Es] = useState(selectedPuzzle.storyPart2.es);
-  const [inputData, setInputData] = useState(selectedPuzzle.inputData);
-  const [answerPart1, setAnswerPart1] = useState(selectedPuzzle.answerPart1);
-  const [answerPart2, setAnswerPart2] = useState(selectedPuzzle.answerPart2);
-  const [unlockDate, setUnlockDate] = useState(selectedPuzzle.unlockDate);
+  const [titleEn, setTitleEn] = useState(selectedPuzzle?.title.en ?? "");
+  const [titleEs, setTitleEs] = useState(selectedPuzzle?.title.es ?? "");
+  const [story1En, setStory1En] = useState(selectedPuzzle?.storyPart1.en ?? "");
+  const [story1Es, setStory1Es] = useState(selectedPuzzle?.storyPart1.es ?? "");
+  const [story2En, setStory2En] = useState(selectedPuzzle?.storyPart2.en ?? "");
+  const [story2Es, setStory2Es] = useState(selectedPuzzle?.storyPart2.es ?? "");
+  const [inputData, setInputData] = useState(selectedPuzzle?.inputData ?? "");
+  const [answerPart1, setAnswerPart1] = useState(selectedPuzzle?.answerPart1 ?? "");
+  const [answerPart2, setAnswerPart2] = useState(selectedPuzzle?.answerPart2 ?? "");
+  const [unlockDate, setUnlockDate] = useState(selectedPuzzle?.unlockDate ?? "");
 
   useEffect(() => {
     const p = puzzles.find((item) => item.day === selectedDay);
@@ -113,7 +114,7 @@ function AdminPage() {
 
       <div className="mt-6 flex flex-wrap gap-2 border-b border-border pb-4">
         {(["puzzles", "leaderboard", "participants"] as const).map((t) => (
-          <button
+          <Button
             key={t}
             type="button"
             onClick={() => setTab(t)}
@@ -124,7 +125,7 @@ function AdminPage() {
             }`}
           >
             {ADMIN_TAB_LABELS[t]}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -132,7 +133,7 @@ function AdminPage() {
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-4">
           <div className="space-y-1.5">
             {puzzles.map((p) => (
-              <button
+              <Button
                 key={p.day}
                 type="button"
                 onClick={() => setSelectedDay(p.day)}
@@ -142,9 +143,9 @@ function AdminPage() {
                     : "border-border bg-card text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <span className="font-mono font-medium">Day {String(p.day).padStart(2, "0")}</span>
+                <span className="font-mono font-medium">Día {String(p.day).padStart(2, "0")}</span>
                 <span className="truncate pl-2 text-xs">{p.unlockDate}</span>
-              </button>
+              </Button>
             ))}
           </div>
 
@@ -267,7 +268,7 @@ function AdminPage() {
 
             <div>
               <label htmlFor="ed-input" className="block text-xs font-medium text-muted-foreground">
-                Archivo de entrada descargable ({selectedPuzzle.inputFilename})
+                Archivo de entrada descargable ({selectedPuzzle?.inputFilename})
               </label>
               <textarea
                 id="ed-input"
@@ -278,12 +279,12 @@ function AdminPage() {
               />
             </div>
 
-            <button
+            <Button
               type="submit"
               className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               Guardar cambios del Día {selectedDay}
-            </button>
+            </Button>
           </form>
         </div>
       )}
@@ -359,7 +360,7 @@ function AdminPage() {
                         <span className="text-xs text-muted-foreground">Admin actual</span>
                       ) : (
                         <div className="inline-flex items-center gap-2">
-                          <button
+                          <Button
                             type="button"
                             onClick={() => {
                               toggleUserAdmin(u.id);
@@ -368,8 +369,8 @@ function AdminPage() {
                             className="rounded-md border border-border px-2.5 py-1 text-xs hover:bg-secondary"
                           >
                             {u.isAdmin ? "Quitar Admin" : "Hacer Admin"}
-                          </button>
-                          <button
+                          </Button>
+                          <Button
                             type="button"
                             onClick={() => {
                               removeUser(u.id);
@@ -379,7 +380,7 @@ function AdminPage() {
                             className="rounded-md border border-destructive/40 p-1.5 text-destructive hover:bg-destructive/10"
                           >
                             <Trash2 className="size-3.5" />
-                          </button>
+                          </Button>
                         </div>
                       )}
                     </td>

@@ -57,22 +57,10 @@ export function RetroChristmasSnake() {
 
   return (
     <div
-      className="retro-snake-frame overflow-hidden rounded-xl border-2 border-border bg-card shadow-sm"
+      className="retro-snake-frame overflow-hidden"
       role="img"
       aria-label="Animación retro en rojo, blanco y verde de una serpiente navideña de Python"
     >
-      <div className="flex items-center justify-between border-b border-border bg-surface px-3.5 py-2">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-primary" />
-          <span className="size-2.5 rounded-full bg-evergreen" />
-          <span className="size-2.5 rounded-full border border-border bg-card" />
-        </div>
-        <span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
-          snake_navidad.py
-        </span>
-        <span className="font-mono text-[11px] font-semibold text-primary">12 DÍAS</span>
-      </div>
-
       <div className="retro-snake-board p-3 sm:p-4">
         <div
           className="grid gap-1"

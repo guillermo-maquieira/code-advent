@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -64,7 +65,7 @@ function AuthPage() {
         </p>
 
         <div className="mt-6 grid grid-cols-2 rounded-lg border border-border bg-background p-1">
-          <button
+          <Button
             type="button"
             onClick={() => {
               setMode("login");
@@ -77,8 +78,8 @@ function AuthPage() {
             }`}
           >
             Ingresar
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() => {
               setMode("signup");
@@ -91,7 +92,7 @@ function AuthPage() {
             }`}
           >
             Registrarse
-          </button>
+          </Button>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -168,12 +169,12 @@ function AuthPage() {
             </p>
           )}
 
-          <button
+          <Button
             type="submit"
             className="w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             {mode === "login" ? "Iniciar sesión" : "Crear cuenta"}
-          </button>
+          </Button>
         </form>
 
         <div className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
