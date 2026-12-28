@@ -126,7 +126,7 @@
   --door-completed-border: oklch(0.43 0.115 155 / 0.5);
   --door-completed-background: oklch(0.965 0.018 155);
   --door-locked-background: var(--card);
-  --snake-board: oklch(0.955 0.01 20);
+  --snake-board: var(--surface);
   --snake-cell-empty: oklch(0.915 0.012 20);
   --snake-red: var(--primary);
   --snake-green: var(--evergreen);
@@ -157,7 +157,7 @@
   --door-unlocked-border: oklch(0.65 0.19 25 / 0.6);
   --door-completed-border: oklch(0.74 0.12 155 / 0.5);
   --door-completed-background: oklch(0.245 0.035 155);
-  --snake-board: oklch(0.16 0.012 20);
+  --snake-board: var(--surface);
   --snake-cell-empty: oklch(0.23 0.016 20);
   --snake-red: var(--primary);
   --snake-green: var(--evergreen);
